@@ -1,3 +1,5 @@
+/** Verifies the packed Core entry points in an isolated consumer. */
+
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -15,7 +17,8 @@ function npm(cwd, ...args) {
 }
 
 try {
-  const [archive] = JSON.parse(npm(root, 'pack', '--json', '--ignore-scripts', '--pack-destination', directory));
+  const packed = JSON.parse(npm(root, 'pack', '--json', '--ignore-scripts', '--pack-destination', directory));
+  const archive = Array.isArray(packed) ? packed[0] : packed[manifest.name];
   writeFileSync(path.join(directory, 'package.json'), JSON.stringify({ type: 'module', private: true }));
   npm(directory, 'install', '--offline', '--no-audit', '--no-fund', '--ignore-scripts', './' + archive.filename);
   const modules = Object.keys(manifest.exports).filter(key => !key.endsWith('.css'));

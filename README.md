@@ -184,6 +184,14 @@ Node.js 22+
 | `npm test` | `pnpm test` | `yarn test` | `bun run test` |
 | `npm run check:package` | `pnpm run check:package` | `yarn run check:package` | `bun run check:package` |
 
+## Release
+
+Commit and push the version bump to the default branch. Run the release command with npm publish access and either a GitHub Git credential or `GH_TOKEN` with repository write access. The command checks the package, publishes it to npm, and creates the matching GitHub release once the public archive is available. Rerun the command at the same commit to finish an interrupted release.
+
+| npm | pnpm | Yarn | Bun |
+| --- | --- | --- | --- |
+| `npm run release` | `pnpm run release` | `yarn run release` | `bun run release` |
+
 ## License
 
 [MIT](LICENSE)
