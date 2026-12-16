@@ -1,0 +1,5 @@
+/** Collects the existing disclosure, accordion, and collapse styles used by Docking and UI. */
+
+@import './disclosure-motion.css';
+@import './accordion.css';
+@import './collapse.css';

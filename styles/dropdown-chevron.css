@@ -1,0 +1,24 @@
+/** Controls motion, reduced motion, and overflow for dropdown chevron. */
+
+.app-dropdown-chevron {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--ui-chevron-size, var(--icon-size-small));
+  height: var(--ui-chevron-size, var(--icon-size-small));
+  flex: 0 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-bold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: transform var(--motion-fast) var(--motion-easing);
+}
+.app-dropdown-chevron[data-open="true"] { transform: rotate(180deg); }
+.app-dropdown-chevron[data-direction="right"] { transform: rotate(-90deg); }
+.app-dropdown-chevron[data-direction="left"] { transform: rotate(90deg); }
+.app-dropdown-chevron[data-direction="top"] { transform: rotate(180deg); }
+.app-dropdown-chevron[data-direction="right"][data-open="true"] { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .app-dropdown-chevron { transition: none; } }

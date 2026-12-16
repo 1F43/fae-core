@@ -1,0 +1,13 @@
+/** Targets motion scope elements so disclosure motion rules stay scoped to their views. */
+
+@import './motion.css';
+
+@property --ui-disclosure-duration {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 180ms;
+}
+
+:where(:root, .ui-motion-scope, [animation-enabled]) {
+  --ui-disclosure-duration: var(--collapse-duration, var(--motion-enter));
+}

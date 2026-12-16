@@ -1,0 +1,117 @@
+{
+  "name": "@fae-suite/core",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-core.git"
+  },
+  "homepage": "https://github.com/1F43/fae-core#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-core/issues"
+  },
+  "description": "Shared TypeScript utilities for state, localization, navigation, overlays and browser interactions.",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "state-management",
+    "localization",
+    "accessibility",
+    "dom"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./locale": {
+      "types": "./dist/locale.d.ts",
+      "import": "./dist/locale.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
+    "./overlay": {
+      "types": "./dist/overlay.d.ts",
+      "import": "./dist/overlay.js"
+    },
+    "./scroll": {
+      "types": "./dist/scroll.d.ts",
+      "import": "./dist/scroll.js"
+    },
+    "./state": {
+      "types": "./dist/state.d.ts",
+      "import": "./dist/state.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation.d.ts",
+      "import": "./dist/navigation.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./styles.css": "./styles/styles.css",
+    "./scroll.css": "./styles/scroll.css",
+    "./theme.css": "./styles/theme.css",
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js"
+    },
+    "./motion.css": "./styles/motion.css",
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./menu.css": "./styles/menu.css",
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./tabs.css": "./styles/theme.css",
+    "./icons.css": "./styles/theme.css",
+    "./dialog.css": "./styles/theme.css",
+    "./overlay.css": "./styles/theme.css",
+    "./splitter": {
+      "types": "./dist/splitter/index.d.ts",
+      "import": "./dist/splitter/index.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./control-metrics.css": "./styles/control-metrics.css",
+    "./splitter.css": "./styles/splitter.css",
+    "./disclosure-motion.css": "./styles/disclosure-motion.css",
+    "./accordion.css": "./styles/accordion.css",
+    "./dropdown-chevron.css": "./styles/dropdown-chevron.css",
+    "./collapse.css": "./styles/collapse.css",
+    "./disclosure.css": "./styles/disclosure.css"
+  },
+  "scripts": {
+    "check:boundary": "node scripts/check-boundary.mjs",
+    "check:package": "npm run build && node scripts/check-package.mjs",
+    "build": "tsc && node scripts/check-boundary.mjs",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit && node scripts/check-boundary.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "prebuild": "node scripts/check-source.mjs && node scripts/clean-dist.mjs",
+    "postbuild": "node scripts/check-source.mjs --output"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

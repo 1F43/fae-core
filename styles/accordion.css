@@ -1,0 +1,84 @@
+/** Controls keyboard focus, hover feedback, and disabled states for accordion. */
+
+@import './control-metrics.css';
+@import './dropdown-chevron.css';
+
+.app-accordion-toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-control-height);
+  gap: var(--card-gap, var(--ui-control-padding-x));
+  padding: 0 var(--ui-control-padding-x);
+  border: 0;
+  border-radius: var(--corner-radius, var(--ui-control-radius));
+  background-color: var(--accordion-header-surface, transparent);
+  color: var(--text-secondary, inherit);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size);
+  font-weight: var(--ui-control-font-weight);
+  line-height: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+  cursor: pointer;
+}
+
+.app-accordion-toggle--icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ui-disclosure-size);
+  min-width: var(--ui-disclosure-size);
+  height: var(--ui-disclosure-size);
+  min-height: var(--ui-disclosure-size);
+  padding: 0;
+  border: var(--border-width) solid var(--ui-control-border);
+  background-color: var(--surface-secondary);
+}
+
+.app-accordion-toggle--icon > .app-dropdown-chevron {
+  display: block;
+  grid-area: 1 / 1;
+}
+.app-accordion-toggle--icon > .app-dropdown-chevron path {
+  transform: translateY(var(--press-offset));
+}
+
+.app-accordion-toggle.is-open:enabled { color: var(--text-primary); }
+.app-accordion-toggle:hover:enabled {
+  color: var(--text-primary, inherit);
+  background-color: var(--accordion-header-hover-surface, var(--ui-control-hover, var(--interaction-hover-bg, transparent)));
+}
+.app-accordion-toggle:active:enabled {
+  background-color: var(--accordion-header-pressed-surface, var(--ui-control-pressed, var(--interaction-pressed-bg, transparent)));
+}
+.app-accordion-toggle:focus-visible {
+  outline: var(--focus-ring-width) dashed var(--ui-control-focus);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+.app-accordion-toggle:disabled { color: var(--text-disabled); cursor: not-allowed; }
+
+.app-accordion { min-width: 0; }
+.app-accordion-group {
+  display: grid;
+  gap: var(--card-gap);
+  min-inline-size: 0;
+}
+.app-accordion__header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--action-gap, var(--card-gap));
+}
+.app-accordion__header > .app-accordion-toggle { flex: 1 1 auto; width: auto; }
+.app-accordion[data-arrow-position='right'] > .app-accordion__header > .app-accordion__summary:not(:dir(rtl)) > .app-dropdown-chevron:first-child,
+.app-accordion[data-arrow-position='left'] > .app-accordion__header > .app-accordion__summary:dir(rtl) > .app-dropdown-chevron:first-child {
+  order: 1;
+  margin-inline-start: auto;
+}
+.app-accordion__content {
+  min-width: 0;
+  padding: var(--accordion-content-padding-block, calc(var(--card-gap) / 2)) var(--ui-control-padding-x);
+  overflow-wrap: anywhere;
+}

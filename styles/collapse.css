@@ -1,0 +1,23 @@
+/** Controls motion, reduced motion, and overflow for collapse. */
+
+.ui-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-inline-size: 0;
+}
+.ui-collapse[data-open] { grid-template-rows: 1fr; }
+.ui-collapse-clip { min-block-size: 0; min-inline-size: 0; overflow: clip; }
+.ui-collapse[data-animated] { transition: grid-template-rows var(--collapse-duration, var(--motion-slide)) var(--motion-easing); }
+.ui-collapse.ui-disclosure {
+  opacity: 0;
+  visibility: hidden;
+}
+.ui-collapse.ui-disclosure[data-open] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-collapse.ui-disclosure[data-animated] {
+    transition-property: grid-template-rows, opacity, visibility;
+    transition-duration: var(--ui-disclosure-duration);
+    transition-timing-function: var(--motion-easing);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ui-collapse[data-animated] { transition: none; } }

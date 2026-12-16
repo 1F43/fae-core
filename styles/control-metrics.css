@@ -1,0 +1,106 @@
+/** Controls text sizing, positioning, and spacing for metrics. */
+
+@import './theme.css';
+
+@property --tooltip-edge-gap { syntax: '<length>'; inherits: true; initial-value: 12px; }
+@property --rich-tooltip-offset { syntax: '<length>'; inherits: true; initial-value: 8px; }
+@property --tooltip-offset { syntax: '<length>'; inherits: true; initial-value: 5px; }
+@property --ui-popup-gap { syntax: '<length>'; inherits: true; initial-value: 6px; }
+@property --anchored-menu-gap { syntax: '<length>'; inherits: true; initial-value: 6px; }
+@property --option-row-estimate { syntax: '<length>'; inherits: true; initial-value: 32px; }
+@property --option-group-estimate { syntax: '<length>'; inherits: true; initial-value: 33px; }
+@property --combobox-min-width { syntax: '<length>'; inherits: true; initial-value: 120px; }
+@property --combobox-max-width { syntax: '<length>'; inherits: true; initial-value: 280px; }
+@property --combobox-max-height { syntax: '<length>'; inherits: true; initial-value: 320px; }
+@property --color-picker-width { syntax: '<length>'; inherits: true; initial-value: 232px; }
+@property --temporal-picker-width { syntax: '<length>'; inherits: true; initial-value: 316px; }
+@property --temporal-picker-range-width { syntax: '<length>'; inherits: true; initial-value: 360px; }
+@property --temporal-picker-datetime-range-width { syntax: '<length>'; inherits: true; initial-value: 430px; }
+@property --overlay-offset { syntax: '<length>'; inherits: true; initial-value: 2px; }
+
+@layer ui-defaults {
+  :where(:root) {
+    --ui-cursor-pointer: pointer;
+    --ui-cursor-disabled: not-allowed;
+    --dialog-backdrop-z-index: 1100;
+    --dialog-overlay-z-index: 999999;
+    --toast-z-index: 10000;
+    --field-line-height: 1.45;
+    --motion-hover-scale: 1.06;
+    --favorite-pop-scale: 1.18;
+    --progress-list-hover-scale: 1.25;
+    --ui-control-height: var(--control-height, var(--editor-height));
+    --ui-control-height-compact: calc(var(--ui-control-height) - var(--space-2));
+    --ui-control-padding-x: calc(var(--space-4) + var(--space-half));
+    --ui-popup-gap: var(--card-gap);
+    --color-picker-content-gap: var(--ui-control-padding-x);
+    --color-picker-content-padding: var(--space-5);
+    --ui-control-radius: var(--corner-radius);
+    --ui-control-radius-small: var(--button-radius);
+    --action-icon-size: calc(var(--icon-size) + var(--font-step));
+    --icon-size-feature: calc(1.5 * var(--icon-size));
+    --icon-size-status: calc(2 * var(--icon-size));
+    --ui-disclosure-size: var(--icon-size-xl);
+    --ui-navigation-icon-size: var(--icon-size-large);
+    --ui-navigation-item-spacing: var(--space-6);
+    --ui-control-font-weight: var(--font-weight-medium);
+    --slim-loader-tint: var(--highlight-color);
+    --slim-loader-shade: var(--shadow-color);
+    --segment-inset: var(--space-1);
+    --sheet-width: 32rem;
+    --tag-editor-min-width: 8ch;
+    --application-tab-side-width: clamp(8rem, 28%, 13rem);
+    --application-tab-editor-width: 80px;
+    --application-tab-editor-height: calc(var(--font-size) + var(--space-3));
+    --search-input-icon-padding: calc(var(--ui-control-padding-x) + var(--icon-size) + var(--space-2));
+    --navigation-menu-max-width: 26rem;
+    --dialog-action-min-width: 96px;
+    --hover-card-min-width: 220px;
+    --color-picker-swatch-height: 19px;
+    --tool-arrow-size: 10px;
+    --tool-chevron-size: 8px;
+    --pane-handle-size: 12px;
+    --option-row-estimate: var(--ui-control-height);
+    --option-group-estimate: calc(var(--option-row-estimate) + var(--border-width));
+    --combobox-max-height: var(--overlay-max-height);
+    --context-menu-min-width: 190px;
+    --dialog-width: 760px;
+    --dialog-medium-width: 520px;
+    --dialog-compact-width: 336px;
+    --dialog-edge-gap: var(--space-12);
+    --switch-track-width: 46px;
+    --switch-track-height: var(--control-size-small);
+    --switch-inset: var(--space-1);
+    --switch-shadow: inset 0 2px 4px color-mix(in srgb, var(--shadow-color) 40%, transparent);
+    --switch-selected-shadow: inset 0 2px 4px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+    --switch-pressed-shadow: inset 0 3px 5px color-mix(in srgb, var(--shadow-color) 34%, transparent);
+    --switch-thumb-shadow: 0 2px 4px color-mix(in srgb, var(--shadow-color) 50%, transparent), inset 0 1px 0 color-mix(in srgb, var(--shadow-color) 18%, transparent);
+    --temporal-picker-max-height: 620px;
+    --temporal-picker-header-height: 43px;
+    --temporal-picker-year-width: 66px;
+    --temporal-picker-field-width: 76px;
+    --toast-width: 320px;
+    --toast-edge-gap: var(--space-12);
+    --tooltip-max-width: 420px;
+    --rich-tooltip-offset: var(--space-4);
+    --tooltip-edge-gap: var(--space-6);
+    --tooltip-arrow-size: 6px;
+    --tooltip-overflow-arrow-size: 8px;
+    --color-picker-check-size: 8px;
+    --color-picker-plane-height: 120px;
+    --color-picker-marker-size: 10px;
+    --color-picker-hue-height: 12px;
+    --color-picker-hue-thumb-width: 5px;
+    --color-picker-hue-spectrum: linear-gradient(to right, #f00 0%, #ff0 16.66%, #0f0 33.33%, #0ff 50%, #00f 66.66%, #f0f 83.33%, #f00 100%);
+    --color-picker-marker-shadow: drop-shadow(0 1px 1px color-mix(in srgb, var(--shadow-color) 55%, transparent));
+    --image-cropper-max-height: 48vh;
+    --comparison-divider-width: 4px;
+    --progress-loop-duration: 1440ms;
+    --slim-loader-dot-size: 5px;
+    --slim-loader-duration: 1.35s;
+    --slim-loader-min-opacity: .32;
+    --spinner-size: calc(var(--icon-size) + var(--border-width));
+    --spinner-duration: 800ms;
+    --spinner-edge-softness: .5px;
+  }
+}

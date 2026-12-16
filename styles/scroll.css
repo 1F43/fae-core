@@ -1,0 +1,126 @@
+/** Styles scroll viewports and overlay scrollbar controls. */
+
+@import './theme.css';
+
+.ui-scroll-viewport { scrollbar-width: none; }
+.ui-scroll-viewport::-webkit-scrollbar { display: none; }
+.ui-document-scroll-frame { position: fixed; inset: 0; pointer-events: none; }
+.ui-overlay-thumb {
+  --_scrollbar-thickness: var(--scrollbar-width);
+  position: absolute;
+  z-index: var(--scrollbar-z-index);
+  box-sizing: border-box;
+  border-radius: calc(var(--_scrollbar-thickness) / 2);
+  background: var(--scrollbar-thumb, var(--overlay-scroll-thumb, var(--text-disabled)));
+  opacity: 0;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity var(--scrollbar-fade-duration, var(--motion-fast)) var(--motion-easing);
+}
+.ui-overlay-thumb[data-axis='x'] {
+  left: 0;
+  bottom: 0;
+  height: var(--_scrollbar-thickness);
+}
+.ui-overlay-thumb[data-axis='y'] {
+  right: 0;
+  top: 0;
+  width: var(--_scrollbar-thickness);
+}
+.ui-scroll-edge > .ui-overlay-thumb[data-axis='y'] {
+  right: auto;
+  inset-inline-end: calc(0px - var(--_scroll-edge-padding, 0px));
+}
+:where([data-scroll-active], [data-scroll-visibility='always']) > .ui-overlay-thumb {
+  opacity: var(--scrollbar-thumb-opacity);
+}
+:where([data-scroll-active], [data-scroll-visibility='always']) > .ui-overlay-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ui-overlay-thumb[data-axis='x']::before { top: calc(0px - var(--popup-padding)); }
+.ui-overlay-thumb[data-axis='y']::before { left: calc(0px - var(--popup-padding)); }
+.ui-scroll-edge:dir(rtl) > .ui-overlay-thumb[data-axis='y']::before {
+  left: 0;
+  right: calc(0px - var(--popup-padding));
+}
+.ui-overlay-thumb:hover, .ui-overlay-thumb[data-dragging] {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-overlay-thumb {
+    transition: none;
+  }
+}
+
+.ui-horizontal-overflow-scroller__button:not([hidden]) {
+  flex: 0 0 var(--icon-size-large);
+  align-self: stretch;
+  display: grid;
+  width: var(--icon-size-large);
+  min-width: var(--icon-size-large);
+  height: auto;
+  place-items: center;
+}
+
+.ui-horizontal-overflow-scroller__button {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  background-color: var(--surface-elevated);
+  background-image: linear-gradient(var(--ui-interaction-tint), var(--ui-interaction-tint));
+  color: var(--accent-color);
+  box-shadow: none;
+  padding: 0;
+  font: inherit;
+  font-size: calc(var(--font-size) + (2 * var(--font-step)));
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-horizontal-overflow-scroller__button--start {
+  border-inline-end: var(--border-width) solid var(--border-color);
+  border-start-start-radius: var(--overflow-radius, var(--corner-radius));
+  border-end-start-radius: var(--overflow-radius, var(--corner-radius));
+}
+.ui-horizontal-overflow-scroller__button--end {
+  border-inline-start: var(--border-width) solid var(--border-color);
+  border-start-end-radius: var(--overflow-radius, var(--corner-radius));
+  border-end-end-radius: var(--overflow-radius, var(--corner-radius));
+}
+
+.ui-horizontal-overflow-scroller__button:hover:not(:disabled) {
+  --ui-interaction-tint: var(--control-hover, var(--interaction-hover-bg));
+  color: var(--accent-strong, var(--accent-color));
+}
+
+.ui-horizontal-overflow-scroller__button:active:not(:disabled) {
+  --ui-interaction-tint: var(--control-pressed, var(--interaction-pressed-bg));
+  color: var(--accent-strong, var(--accent-color));
+}
+
+.ui-horizontal-overflow-scroller__button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.ui-horizontal-overflow-scroller__button:disabled {
+  background: var(--surface-elevated);
+  color: var(--text-muted, var(--border-color));
+  cursor: default;
+}
+.ui-horizontal-overflow-scroller__button--start:dir(rtl) { order: 1; }
+.ui-horizontal-overflow-scroller__button--end:dir(rtl) { order: -1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-horizontal-overflow-scroller__button {
+    transition: --ui-interaction-tint var(--motion-fast) var(--motion-easing),
+      color var(--motion-fast) var(--motion-easing);
+  }
+}
+

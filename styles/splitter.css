@@ -1,0 +1,24 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for splitter. */
+
+@import './control-metrics.css';
+
+:where([data-splitter-host]) { display: contents; }
+
+.ui-splitter[data-grip='segment']:not([aria-disabled='true']):is(:hover, :focus-visible, [data-active]) {
+  --ui-segment-color: var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color)));
+}
+
+.ui-splitter[data-grip='segment']:not([data-dock-boundary], [aria-disabled='true'], [data-active]):is(:hover, :focus-visible) > div {
+  opacity: var(--disabled-opacity);
+}
+
+.ui-splitter[data-grip='segment']:not([data-dock-boundary]):focus-visible {
+  outline: var(--focus-ring-width) dashed var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-splitter[data-grip='segment']:not([data-dock-boundary]) > div {
+    transition: background-color var(--motion-fast) var(--motion-easing), opacity var(--motion-fast) var(--motion-easing);
+  }
+}

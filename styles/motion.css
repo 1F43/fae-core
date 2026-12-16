@@ -1,0 +1,88 @@
+/** Defines shared motion properties and reduced-motion behavior. */
+
+@property --motion-slide {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 240ms;
+}
+
+@property --ui-panel-duration {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 180ms;
+}
+
+@property --motion-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --scroll-wheel-response {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 42ms;
+}
+
+@property --scroll-wheel-first-frame {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 16ms;
+}
+
+@property --scroll-wheel-line-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 16px;
+}
+
+@layer ui-defaults {
+  :where(:root) {
+    --animation-enabled: 1;
+    --animation-speed: 1;
+    --motion-overlay-offset: -6px;
+    --motion-enter-offset: -8px;
+    --motion-easing: ease-out;
+  }
+  :where(:root, .ui-motion-scope, [animation-enabled]) {
+    --motion-scale: calc(clamp(0, var(--animation-enabled), 1) / max(.01, var(--animation-speed)));
+    --motion-fast: calc(120ms * var(--motion-scale));
+    --motion-enter: calc(180ms * var(--motion-scale));
+    --ui-panel-duration: var(--motion-enter);
+    --motion-slide: calc(240ms * var(--motion-scale));
+    --motion-press-scale: calc(1 - .005 * var(--animation-enabled));
+  }
+  :where([animation-enabled="false"]) { --animation-enabled: 0; }
+  :where([animation-enabled="true"]) { --animation-enabled: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, .ui-motion-scope, [animation-enabled]) {
+      --motion-scale: 0;
+      --motion-press-scale: 1;
+    }
+  }
+}
+
+@property --ui-interaction-tint {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@keyframes ui-overlay-enter {
+  from { opacity: 0; translate: 0 var(--ui-enter-offset-y, var(--motion-overlay-offset)); }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes ui-enter {
+  from { opacity: var(--ui-enter-opacity, 0); translate: 0 var(--ui-enter-offset-y, var(--motion-enter-offset)); }
+  to { opacity: 1; translate: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slide-indicator][data-indicator]::before {
+    transition: translate var(--motion-slide) var(--motion-easing),
+      width var(--motion-slide) var(--motion-easing),
+      height var(--motion-slide) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing);
+  }
+}
